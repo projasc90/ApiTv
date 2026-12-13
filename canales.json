@@ -628,10 +628,9 @@
     "direct": true
   },
   "Teletica 7 (720p)": {
-    "url": "https://cdn01.teletica.com/TeleticaLiveStreamCR/Stream/playlist_dvr.m3u8",
+    "url": "https://cdn01.teletica.com/TeleticaLiveStreamCR/Stream/playlist.m3u8",
     "logo": "https://i.imgur.com/ctnvE3c.png",
     "group": "General",
-    "direct": true,
     "referrer": "https://bradmax.com/"
   },
   "TicaVision": {
