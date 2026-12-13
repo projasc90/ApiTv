@@ -53,6 +53,9 @@ export default async function handler(req, res) {
 
     lines.push(`#EXTINF:-1 ${attrs.join(' ')},${name}`);
     if (isObject && value.direct) {
+      // Hotlink protection: el CDN exige el Referer del player que embebe el
+      // stream, y lo aplica también a variantes y segmentos.
+      if (value.referrer) lines.push(`#EXTVLCOPT:http-referrer=${value.referrer}`);
       lines.push(url);
     } else {
       // El proxy inyecta CORS y reescribe el manifiesto HLS.

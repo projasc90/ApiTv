@@ -94,3 +94,4 @@ export default async function handler(req, res) {
     }
     res.status(502).json({ error: 'Fallo interno procesando el stream' });
   }
+}

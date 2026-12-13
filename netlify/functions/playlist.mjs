@@ -56,6 +56,9 @@ export default async (req) => {
     // direct: true → el TV va directo al origen (canales sin bloqueo CORS/UA,
     // p. ej. Akamai que rechaza IPs de datacenter).
     if (isObject && value.direct) {
+      // Hotlink protection: el CDN exige el Referer del player que embebe el
+      // stream, y lo aplica también a variantes y segmentos.
+      if (value.referrer) lines.push(`#EXTVLCOPT:http-referrer=${value.referrer}`);
       lines.push(url);
     } else {
       lines.push(`${base}/api/proxy?id=${encodeURIComponent(id)}`);
